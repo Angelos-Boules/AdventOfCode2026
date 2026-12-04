@@ -5,6 +5,11 @@
 
 int main(int argc, char* argv[]) {
     std::string filename = argv[1];
+    if (argc != 2) {
+        std::cerr << "Incorrect num of args. Format: ./Part1 [filename]" << std::endl;
+        return -1;
+    }
+    
     std::ifstream input(filename);
     if (!input) {
         std::cerr << "Failed to open " << filename << std::endl;
